@@ -60,19 +60,16 @@ export class WhatsAppService {
             method: 'POST',
             headers: {
                'Content-Type': 'application/json',
-               Authorization: `Bearer ${Config.whatsAppBusinessApiToken}`,
             },
             body: JSON.stringify({
                messaging_product: 'whatsapp',
                recipient_type: 'individual',
-               to: recipientPhoneNumber,
                type: 'template',
                template: {
                   name: templateProps.name,
                   language: {
                      code: templateProps.languageCode,
                   },
-                  components,
                }
             }),
          });
@@ -88,6 +85,7 @@ export class WhatsAppService {
                body: JSON.stringify({
                   messaging_product: 'whatsapp',
                   recipient_type: 'individual',
+                  messaging_account_id: Config.messagingAccountId,
                   to: recipientPhoneNumber,
                   type: 'template',
                   template: {
