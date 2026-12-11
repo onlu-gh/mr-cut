@@ -65,14 +65,13 @@ export class WhatsAppService {
             body: JSON.stringify({
                messaging_product: 'whatsapp',
                recipient_type: 'individual',
-               to: recipientPhoneNumber,
+               messaging_account_id: Config.metaGraphApiVersion,
                type: 'template',
                template: {
                   name: templateProps.name,
                   language: {
                      code: templateProps.languageCode,
                   },
-                  components,
                }
             }),
          });
@@ -88,6 +87,7 @@ export class WhatsAppService {
                body: JSON.stringify({
                   messaging_product: 'whatsapp',
                   recipient_type: 'individual',
+                  messaging_account_id: Config.metaGraphApiVersion,
                   to: recipientPhoneNumber,
                   type: 'template',
                   template: {
